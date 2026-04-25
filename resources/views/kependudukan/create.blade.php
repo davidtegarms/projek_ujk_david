@@ -59,6 +59,18 @@
                 </div>
 
                 <div class="col-md-6 mb-3">
+                    <label class="form-label">Pekerjaan</label>
+                    <select name="pekerjaan_id" class="form-select" required>
+                        <option value="">Pilih</option>
+                        @foreach($pekerjaan as $item)
+                            <option value="{{ $item->id }}">
+                                {{ $item->nama_pekerjaan }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <div class="col-md-6 mb-3">
                     <label class="form-label">Pendidikan</label>
                     <input type="text" name="pendidikan" class="form-control" required>
                 </div>

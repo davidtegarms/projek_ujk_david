@@ -38,6 +38,9 @@
                 <li class="nav-item">
                     <a class="nav-link" href="{{ route('kependudukan.index') }}">Kependudukan</a>
                 </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('pekerjaan.index') }}">Pekerjaan</a>
+                </li>
             </ul>
 
             <span class="text-white me-3">

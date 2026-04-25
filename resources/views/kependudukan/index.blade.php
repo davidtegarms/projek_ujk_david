@@ -19,6 +19,7 @@
                     <th>Tempat Lahir</th>
                     <th>Tanggal Lahir</th>
                     <th>Agama</th>
+                    <th>Pekerjaan</th>
                     <th>Pendidikan</th>
                     <th>Aksi</th>
                 </tr>
@@ -34,6 +35,7 @@
                     <td>{{ $r->tempat_lahir }}</td>
                     <td>{{ \Carbon\Carbon::parse($r->tanggal_lahir)->format('d-m-Y') }}</td>
                     <td>{{ $r->agama->nama_agama ?? '-' }}</td>
+                    <td>{{ $r->pekerjaan->nama_pekerjaan ?? '-' }}</td>
                     <td>{{ $r->pendidikan }}</td>
                     <td>
                         <a href="{{ route('kependudukan.show', $r->id) }}" class="btn btn-info btn-sm">Detail</a>

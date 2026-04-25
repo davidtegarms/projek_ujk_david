@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Kependudukan;
 use App\Models\Agama;
+use App\Models\Pekerjaan;
 use Illuminate\Http\Request;
 
 class KependudukanController extends Controller
@@ -23,7 +24,8 @@ class KependudukanController extends Controller
     public function create()
     {
         $agama = Agama::all();
-        return view('Kependudukan.create', compact('agama'));
+        $pekerjaan = Pekerjaan::all();
+        return view('Kependudukan.create', compact('agama','pekerjaan'));
     }
 
     /**
@@ -39,6 +41,7 @@ class KependudukanController extends Controller
             'tempat_lahir' => 'required|string|max:255',
             'tanggal_lahir' => 'required|date',
             'agama_id' => 'required|exists:agamas,id',
+            'pekerjaan_id' => 'required|exists:pekerjaans,id',
             'pendidikan' => 'required|string|max:255',
         ]);
 
@@ -61,7 +64,8 @@ class KependudukanController extends Controller
     public function edit(Kependudukan $Kependudukan)
     {
         $agama = Agama::all();
-        return view('Kependudukan.edit', compact('Kependudukan', 'agama'));
+        $pekerjaan = Pekerjaan::all();
+        return view('Kependudukan.edit', compact('Kependudukan', 'agama','pekerjaan'));
     }
 
     /**
@@ -77,6 +81,7 @@ class KependudukanController extends Controller
             'tempat_lahir' => 'required|string|max:255',
             'tanggal_lahir' => 'required|date',
             'agama_id' => 'required|exists:agamas,id',
+            'pekerjaan_id' => 'required|exists:pekerjaans,id',
             'pendidikan' => 'required|string|max:255',
         ]);
 
